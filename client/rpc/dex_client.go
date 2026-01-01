@@ -314,7 +314,7 @@ func (c *HTTP) GetTimelocks(addr types.AccAddress) ([]types.TimeLockRecord, erro
 	bz, err := c.cdc.MarshalJSON(params)
 
 	if err != nil {
-		fmt.Errorf("marshal params failed %v", err)
+		return nil, fmt.Errorf("marshal params failed %v", err)
 	}
 
 	rawRecords, err := c.ABCIQuery(fmt.Sprintf("custom/%s/%s", TimeLockMsgRoute, "timelocks"), bz)
